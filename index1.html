@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculator</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  
+    <style>
+        body {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: Arial, sans-serif;
+        }
+
+        .calculator {
+            background: #fff;
+            padding: 25px;
+            border-radius: 12px;
+            width: 300px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            text-align: center;
+        }
+
+        .calculator h1 {
+            margin-bottom: 20px;
+            font-size: 24px;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 15px;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+        }
+
+        .btn-group {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        button {
+            padding: 10px;
+            font-size: 18px;
+            border: none;
+            border-radius: 6px;
+            background: #667eea;
+            color: white;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #5563d6;
+        }
+
+        .clear {
+            grid-column: span 4;
+            background: #e74c3c;
+        }
+
+        .clear:hover {
+            background: #c0392b;
+        }
+
+        #res {
+            margin-top: 10px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="calculator">
+        <h1>Calculator</h1>
+
+        <input type="number" id="num1" placeholder="Enter number">
+        <input type="number" id="num2" placeholder="Enter number">
+
+        <div class="btn-group">
+            <button onclick="add()">+</button>
+            <button onclick="sub()">-</button>
+            <button onclick="multi()">*</button>
+            <button onclick="div()">/</button>
+            <button class="clear" onclick="celarAll()">Clear</button>
+        </div>
+
+        <h3 id="res">Result</h3>
+    </div>
+
+    <script>
+        function add(){
+            var num1 = Number(document.getElementById("num1").value)
+            var num2 = Number(document.getElementById("num2").value)
+            document.getElementById("res").innerHTML = "Result: " + (num1 + num2)
+        }
+
+        function sub(){
+            var num1 = Number(document.getElementById("num1").value)
+            var num2 = Number(document.getElementById("num2").value)
+            document.getElementById("res").innerHTML = "Result: " + (num1 - num2)
+        }
+
+        function multi(){
+            var num1 = Number(document.getElementById("num1").value)
+            var num2 = Number(document.getElementById("num2").value)
+            document.getElementById("res").innerHTML = "Result: " + (num1 * num2)
+        }
+
+        function div(){
+            var num1 = Number(document.getElementById("num1").value)
+            var num2 = Number(document.getElementById("num2").value)
+            document.getElementById("res").innerHTML = "Result: " + (num1 / num2)
+        }
+
+        function celarAll(){
+            document.getElementById("num1").value = ""
+            document.getElementById("num2").value = ""
+            document.getElementById("res").innerHTML = "Result"
+        }
+    </script>
+</body>
+</html>
